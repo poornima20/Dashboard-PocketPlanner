@@ -1,3 +1,14 @@
+/* ==========================================
+   Analytics Helper Functions
+========================================== */
+
+
+
+
+
+
+
+
 function renderAnalytics() {
   return `
 
@@ -358,4 +369,184 @@ function renderAnalytics() {
 </div>
 
 `;
+}
+
+
+
+/* ==========================================
+   Anaytics Page render
+========================================== */
+let yearChart = null;
+
+function drawYearChart() {
+
+  const isMobile = window.innerWidth <= 768;
+  const isSmall = window.innerWidth <= 380;
+  const canvas = document.getElementById("yearChart");
+
+  if (!canvas) return;
+
+  if (yearChart) {
+    yearChart.destroy();
+  }
+
+  const monthLabels = isSmall
+    ? ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"]
+    : [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+      ];
+
+  const values = [12, 18, 26, 21, 34, 42, 48, 37, 29, 35, 44, 46];
+
+  const highest = Math.max(...values);
+
+  // Round to nearest 10
+  const maxY = Math.ceil(highest / 10) * 10;
+
+  // Five major divisions
+  const step = maxY / 5;
+
+  yearChart = new Chart(canvas, {
+    type: "line",
+
+    data: {
+      labels: monthLabels,
+
+      datasets: [
+        {
+          data: values,
+
+          borderColor: "#b66dff",
+
+          pointRadius: isSmall ? 2 : isMobile ? 3 : 5,
+          pointHoverRadius: isSmall ? 3 : isMobile ? 4 : 7,
+          borderWidth: isSmall ? 2 : 3,
+          pointBorderWidth: isSmall ? 2 : isMobile ? 2 : 3,
+
+          tension: 0.4,
+
+          pointBackgroundColor: "#ffffff",
+
+          pointBorderColor: "#b66dff",
+
+          fill: true,
+
+          backgroundColor(context) {
+            const chart = context.chart;
+            const { ctx, chartArea } = chart;
+
+            if (!chartArea) return;
+
+            const gradient = ctx.createLinearGradient(
+              0,
+              chartArea.top,
+              0,
+              chartArea.bottom,
+            );
+
+            gradient.addColorStop(0, "rgba(182,109,255,.35)");
+            gradient.addColorStop(0.55, "rgba(182,109,255,.12)");
+            gradient.addColorStop(1, "rgba(182,109,255,0)");
+
+            return gradient;
+          },
+        },
+      ],
+    },
+
+    options: {
+      responsive: true,
+
+      maintainAspectRatio: false,
+
+      animation: false,
+
+      plugins: {
+        legend: {
+          display: false,
+        },
+        tooltip: {
+          backgroundColor: "#181818",
+          borderColor: "#333",
+          borderWidth: 1,
+          titleFont: {
+            size: isMobile ? 10 : 13,
+          },
+          bodyFont: {
+            size: isMobile ? 10 : 12,
+          },
+        },
+      },
+
+      layout: {
+        padding: {
+          left: isSmall ? 0 : 8,
+          right: isSmall ? 0 : 8,
+          top: 8,
+          bottom: 0,
+        },
+      },
+
+      scales: {
+        x: {
+          grid: {
+            display: false,
+          },
+
+          ticks: {
+            color: "#888",
+            autoSkip: false,
+            maxRotation: 0,
+            minRotation: 0,
+
+            font: {
+              size: isSmall ? 8 : isMobile ? 9 : 11,
+            },
+          },
+        },
+
+        y: {
+          beginAtZero: true,
+
+          min: 0,
+
+          max: maxY,
+
+          ticks: {
+            color: "#888",
+            autoSkip: false,
+            maxRotation: 0,
+            minRotation: 0,
+
+            font: {
+              size: isSmall ? 8 : isMobile ? 9 : 11,
+            },
+          },
+
+          grid: {
+            color: "rgba(255,255,255,.06)",
+          },
+
+          border: {
+            display: false,
+          },
+        },
+      },
+    },
+  });
+
+  setTimeout(() => {
+    yearChart.resize();
+  }, 100);
 }
