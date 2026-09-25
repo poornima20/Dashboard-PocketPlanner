@@ -23,6 +23,7 @@ const VALID_PLANNERS = [
   "yearoverview",
   "cornellnotes",
   "spendlog",
+  "vault",
 ];
 
 function cleanPocketPlannerLocalStorage() {
@@ -145,6 +146,12 @@ const templatesData = {
         name: "Media History",
         image: "./Icons/mediahistory.png",
         url: "https://poornima20.github.io/PocketPlanner-Entertainment-MediaHistory/",
+      },
+
+      {
+        name: "Vault",
+        image: "./Icons/vault.png",
+        url: "https://poornima20.github.io/PocketPlanner-Entertainment-Vault/",
       },
     ],
 
@@ -1443,4 +1450,3 @@ function updatePlannerCounter() {
 
   usageText.textContent = `${addedCount} / ${totalTemplates} planners added`;
 }
-
